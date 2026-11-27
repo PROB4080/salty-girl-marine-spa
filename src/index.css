@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-salt text-ink font-body antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { @apply bg-buoy text-salt; }
+}
+
+@layer utilities {
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  }
+  .rope {
+    background-image: repeating-linear-gradient(135deg, #16201D 0 6px, transparent 6px 12px);
+  }
+}
+
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+@keyframes wave { from { transform: translateX(0); } to { transform: translateX(-200px); } }
+.animate-drift { animation: drift 38s linear infinite; }
+.animate-bob { animation: bob 4.5s ease-in-out infinite; }
+.animate-wave { animation: wave 6s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-drift, .animate-bob, .animate-wave { animation: none; }
+  html { scroll-behavior: auto; }
+}
